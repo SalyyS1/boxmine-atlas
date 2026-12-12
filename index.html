@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BoxMine Atlas · Bản đồ và vị trí NPC</title>
+<meta name="description" content="Khám phá bốn thế giới BoxMine. Xem ảnh từng khu, tìm 43 NPC, 33 vùng và sao chép tọa độ trong game.">
+<meta property="og:title" content="BoxMine Atlas · Tứ Giới">
+<meta property="og:description" content="Bản đồ tương tác, ảnh cận cảnh và vị trí các NPC, mỏ, cổng dịch chuyển trong BoxMine.">
+<meta property="og:image" content="https://salyys1.github.io/boxmine-atlas/art/0-0.webp">
+<meta name="theme-color" content="#10191e">
+<link rel="icon" href="cube.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="locations.js"></script>
+<script defer src="atlas.js"></script>
+</head>
+<body>
+<header>
+ <div class="brand"><img src="cube.svg" alt="" width="34" height="38">BoxMine <em>Atlas</em></div>
+ <nav id="worlds" aria-label="Thế giới"></nav>
+ <button id="share" title="Sao chép liên kết hiện tại"><svg viewBox="0 0 24 24"><path d="m10 13 4-4m-6 2-2 2a4 4 0 0 0 6 6l3-3m1-3 2-2a4 4 0 0 0-6-6L9 8"/></svg><span>Chia sẻ</span></button>
+</header>
+<main>
+ <section class="map" aria-label="Bản đồ">
+  <div id="stage">
+   <div id="plane"><img id="picture" alt="" draggable="false"><svg id="bounds" viewBox="0 0 1500 1000"></svg><div id="dots"></div></div>
+   <div class="title"><small id="world"></small><h1></h1><div id="stats"></div></div>
+   <div class="tools">
+    <button aria-label="Ẩn hoặc hiện mốc" id="toggle" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Mốc</span></button>
+    <button aria-label="Phóng to" id="plus">+</button><button aria-label="Thu nhỏ" id="minus">−</button>
+    <button aria-label="Đặt lại góc nhìn" id="reset" title="Đặt lại góc nhìn"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+    <button aria-label="Toàn màn hình" id="wide" title="Mở rộng"><svg viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg></button>
+   </div>
+   <div id="caption"></div>
+  </div>
+  <div id="views" aria-label="Ảnh theo góc nhìn"></div>
+ </section>
+ <aside>
+  <div id="menu"><div class="row"><h2>Vị trí trên map</h2><small id="count"></small></div>
+   <label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" aria-label="Tìm vị trí" type="search" placeholder="Tìm tên, ID hoặc tọa độ…" autocomplete="off"></label>
+   <div id="filters"></div>
+  </div>
+  <div id="list"></div>
+  <section id="detail" hidden></section>
+  <footer>Ảnh dựng từ block · Java 1.21.11<br>Chọn mốc để xem tọa độ X, Y, Z trong game.</footer>
+ </aside>
+</main>
+<div id="toast" role="status"></div>
+</body></html>
