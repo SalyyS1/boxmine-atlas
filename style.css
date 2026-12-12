@@ -86,3 +86,15 @@ body.big main{grid-template-columns:100%}body.big aside{display:none}
 @media(max-width:800px){#views{scrollbar-width:none}#detail .photo{margin-top:0}.title{max-width:68%}}
 
 .tour{color:#142323;background:#b8f1d0;text-decoration:none;font-weight:700;border-radius:8px;padding:9px 12px;white-space:nowrap;font-size:13px}.tour:hover{background:white}@media(max-width:800px){.tour{padding:6px 10px;font-size:12px}}
+
+.download{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#ffd36f;color:#241c09;border:none;border-radius:9px;font-weight:750;white-space:nowrap;text-decoration:none}
+.download:hover{background:#ffe6ad}
+.download:focus-visible{outline:3px solid white;outline-offset:2px}
+.download{padding:9px 12px;font-size:13px}
+@media(max-width:1150px){header .brand em,#share span{display:none}header{padding-inline:12px}nav button{padding-inline:9px}}
+@media(min-width:801px) and (max-width:940px){header{gap:6px}.brand{font-size:18px}nav{gap:1px}nav button{padding-inline:5px}nav button:before{margin-right:5px}.download,.tour{padding:8px;font-size:12px}}
+@media(max-width:800px){.download{padding:7px 9px;font-size:12px}.download svg:not(#bounds){width:16px;height:16px}header .row{gap:5px}}
+@media(max-width:370px){header{padding-inline:6px}.brand{font-size:16px}.brand img{margin-right:4px;width:20px}.tour,.download,#share{padding:6px}.download{gap:3px}}
+@media(max-width:800px){nav button{padding-inline:3px}}
+@media(max-width:380px){nav button{font-size:11px;padding-inline:2px}nav button:before{margin-right:4px}}
+@media(max-width:345px){nav button:before{display:none}}

@@ -29,10 +29,16 @@ video{width:min(100vw,155vh);height:auto;max-height:82dvh;cursor:auto}
 #movie{justify-items:center;padding-top:34px}
 video{max-height:74dvh;max-width:100vw}
 @media(max-width:760px){#label{font-size:12px}#closeup{font-size:12px;padding:8px}#chapters button{font-size:11px;padding:6px 8px}}
-@media(max-height:550px){#chapters{display:none}#movie{padding:0}video{max-height:98dvh}#label{display:none}#closeup{margin-top:3px}aside{top:55%}aside button{height:32px;width:32px}footer{padding:4px}footer button{padding:5px 8px}}</style>
+@media(max-height:550px){#chapters{display:none}#movie{padding:0}video{max-height:98dvh}#label{display:none}#closeup{margin-top:3px}aside{top:55%}aside button{height:32px;width:32px}footer{padding:4px}footer button{padding:5px 8px}}
+.download{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#ffd36f;color:#241c09;border:none;border-radius:9px;font-weight:750;white-space:nowrap;text-decoration:none}
+.download:hover{background:#ffe6ad}
+.download:focus-visible{outline:3px solid white;outline-offset:2px}
+#actions{flex:none;text-align:center}#actions>*{white-space:nowrap}
+@media(max-width:750px){.download svg{width:15px;height:15px}}
+</style>
 <canvas id="view"></canvas>
 <header><div><small>BOXMINE 360° &nbsp; / &nbsp; TỨ GIỚI V2</small><h1></h1><p id="label"></p><button id="closeup">▶ Xem cận cảnh</button></div>
-<div id="actions"><button id="play">▶ Xem video</button><a href="https://salyys1.github.io/boxmine-atlas/">Bản đồ NPC</a></div></header>
+<div id="actions"><a class="download" href="../downloads/BoxMine-Map-V2.zip" download="BoxMine-Map-V2.zip" title="4 thế giới Minecraft Java 1.21.11 · ZIP"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Tải map V2</a><button id="play">▶ Xem video</button><a href="https://salyys1.github.io/boxmine-atlas/">Bản đồ NPC</a></div></header>
 <aside><button id="auto" title="Tự xoay" aria-label="Tự xoay">↻</button><button id="plus" aria-label="Phóng to">+</button><button id="minus" aria-label="Thu nhỏ">−</button><button id="reset" aria-label="Đặt lại">1×</button></aside>
 <footer></footer><div id="loading">Đang tải ảnh 360°…</div>
 <div id="movie" hidden><nav id="chapters" aria-label="Chọn cảnh"></nav><video controls playsinline preload="none"></video><button id="exit">Đóng ✕</button></div>
