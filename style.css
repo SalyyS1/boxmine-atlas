@@ -84,3 +84,5 @@ body.big main{grid-template-columns:100%}body.big aside{display:none}
 #dots i:before{content:'';position:absolute;left:-2px;top:-2px;width:5px;height:5px;background:#ffce70;outline:1px solid #222;border-radius:50%}
 .dot{z-index:1}
 @media(max-width:800px){#views{scrollbar-width:none}#detail .photo{margin-top:0}.title{max-width:68%}}
+
+.tour{color:#142323;background:#b8f1d0;text-decoration:none;font-weight:700;border-radius:8px;padding:9px 12px;white-space:nowrap;font-size:13px}.tour:hover{background:white}@media(max-width:800px){.tour{padding:6px 10px;font-size:12px}}
