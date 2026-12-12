@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BoxMine 360° · Trong Minecraft</title>
+<title>BoxMine 360° · Tứ Giới V2</title>
 <style>
 *{box-sizing:border-box}body{background:#0b171d;color:#fff;margin:0;font:14px system-ui,sans-serif;overflow:hidden}
 canvas,video{width:100%;height:100dvh;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
@@ -19,20 +19,36 @@ p{margin:2px 0;color:white;text-shadow:0 1px 4px #06151a;max-width:62vw;font-siz
 video{width:min(100vw,155vh);height:auto;max-height:82dvh;cursor:auto}
 #exit{position:absolute;top:10px;right:10px}#actions{display:flex;gap:7px}
 @media(max-width:750px){header{padding:13px 12px 40px}#actions{flex-direction:column}footer{bottom:9px;gap:3px;padding:5px}footer button{padding:8px;font-size:12px}aside{right:8px}#actions>*{font-size:12px;padding:8px 11px}small{font-size:9px}p{font-size:11px}aside button{width:36px;height:36px}}
-#reset{font-size:15px}</style>
+#reset{font-size:15px}
+#closeup{margin-top:10px;color:#1b2a23;background:#c1f2d5;font-weight:700;border:0;padding:9px 13px;font-size:13px}
+#closeup:hover{background:#edfff5}
+#chapters{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:8px auto 12px;width:min(94vw,950px)}
+#chapters button{font-size:12px;padding:7px 11px}
+#chapters button.on{background:#b9f3d4}
+#label{font-size:14px;font-weight:500;line-height:1.45}
+#movie{justify-items:center;padding-top:34px}
+video{max-height:74dvh;max-width:100vw}
+@media(max-width:760px){#label{font-size:12px}#closeup{font-size:12px;padding:8px}#chapters button{font-size:11px;padding:6px 8px}}
+@media(max-height:550px){#chapters{display:none}#movie{padding:0}video{max-height:98dvh}#label{display:none}#closeup{margin-top:3px}aside{top:55%}aside button{height:32px;width:32px}footer{padding:4px}footer button{padding:5px 8px}}</style>
 <canvas id="view"></canvas>
-<header><div><small>BOXMINE 360° &nbsp; / &nbsp; JAVA 1.21.11</small><h1></h1><p>Kéo để nhìn quanh · Cuộn hoặc chụm hai ngón để thu phóng</p></div>
+<header><div><small>BOXMINE 360° &nbsp; / &nbsp; TỨ GIỚI V2</small><h1></h1><p id="label"></p><button id="closeup">▶ Xem cận cảnh</button></div>
 <div id="actions"><button id="play">▶ Xem video</button><a href="https://salyys1.github.io/boxmine-atlas/">Bản đồ NPC</a></div></header>
 <aside><button id="auto" title="Tự xoay" aria-label="Tự xoay">↻</button><button id="plus" aria-label="Phóng to">+</button><button id="minus" aria-label="Thu nhỏ">−</button><button id="reset" aria-label="Đặt lại">1×</button></aside>
 <footer></footer><div id="loading">Đang tải ảnh 360°…</div>
-<div id="movie" hidden><video controls playsinline preload="none"></video><button id="exit">Đóng ✕</button></div>
+<div id="movie" hidden><nav id="chapters" aria-label="Chọn cảnh"></nav><video controls playsinline preload="none"></video><button id="exit">Đóng ✕</button></div>
 <script>
-const files=['town','field','sea','fire','end'],titles=['Tháp đồng hồ','Quảng trường mỏ','Huyền Thủy','Đấu trường Ignarok','Đài thiên văn']
+const files=['town','field','sea','fire','end'],titles=['Thành đồng hồ','Cổng hoàng thành','Huyền Thủy','Rồng đá Ignarok','Đài thiên văn']
 const $=id=>document.getElementById(id),canvas=$('view'),gl=canvas.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:true})
 let world=0,yaw=0,pitch=.2,fov=1,spinning=false,loaded=false,token=0
-let names=files.map(s=>s+'.webp')
+let names=files.map(s=>s+'.webp?v=2')
 let video=document.querySelector('video')
-$('play').onclick=()=>{$('movie').hidden=false;spinning=false;$('auto').className='';if(!video.src)video.src='BoxMine-360.mp4';video.play().catch(()=>{})}
+const starts=[0,23,45,68,91],near=[17,39,62,85,108]
+const labels=['Mái đồng, tháp chuông và khinh khí cầu','Cổng phía nam nhìn từ quảng trường mỏ','Cá đuối bay quanh vương miện pha lê','Tượng rồng sải cánh trên các đài lửa','Trăng lưỡi liềm và các hành tinh có vành']
+$('play').onclick=()=>showFilm()
+$('closeup').onclick=()=>showFilm(near[world])
+titles.forEach((s,i)=>{const btn=document.createElement('button');btn.textContent=s;btn.onclick=()=>showFilm(starts[i]);$('chapters').append(btn)})
+video.ontimeupdate=()=>{let active=starts.filter(x=>x<=video.currentTime).length-1;Array.from($('chapters').children).forEach((b,i)=>b.classList.toggle('on',active==i))}
+function showFilm(t){$('movie').hidden=false;spinning=false;$('auto').className='';if(!video.src)video.src='BoxMine-360.mp4?v=2';if(t!=null)video.currentTime=t;else video.currentTime=0;video.play().catch(()=>{})}
 $('exit').onclick=()=>{video.pause();$('movie').hidden=true}
 if(!gl){$('loading').textContent='Bật WebGL để kéo nhìn quanh hoặc chọn Xem video.'}
 function shader(type,source){
@@ -83,12 +99,13 @@ function resize(){
  canvas.width=innerWidth*s;canvas.height=innerHeight*s;gl.viewport(0,0,canvas.width,canvas.height);draw()
 }
 function reset(){
- pitch=[.39,.62,.51,.62,.22][world];yaw=[-.14,3.05,-2.15,0,.98][world];fov=innerWidth>innerHeight?1.16:1.5;draw()
+ pitch=[.18,.17,.27,.10,.22][world];yaw=[-.23,2.955,2.65,.30,.79][world];fov=innerWidth>innerHeight?1.16:1.5;draw()
 }
 function openShot(i){
- world=i;let n=++token
+ world=i;let n=++token;window.shot=-1;$('label').textContent=labels[i];spinning=false;$('auto').classList.remove('on')
  $('loading').hidden=false;loaded=false
  document.querySelector('h1').textContent=titles[i];document.querySelectorAll('footer button').forEach((b,k)=>b.classList.toggle('on',i==k))
+ if(location.protocol!=='file:')history.replaceState(null,'','#'+files[i])
  let pic=new Image()
  pic.onload=()=>{if(n!=token)return;gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,pic)
  loaded=true;$('loading').hidden=true;reset();window.shot=i}
@@ -107,6 +124,7 @@ canvas.onpointermove=e=>{
  draw()
 }
 canvas.onpointercancel=canvas.onlostpointercapture=canvas.onpointerup=e=>contacts.delete(e.pointerId)
+canvas.title='Kéo để nhìn quanh · Cuộn để thu phóng'
 canvas.onwheel=e=>{e.preventDefault();fov*=Math.exp(e.deltaY*.0013);draw()}
 $('plus').onclick=()=>{fov*=.8;draw()};$('minus').onclick=()=>{fov*=1.25;draw()};$('reset').onclick=reset
 $('auto').onclick=()=>{spinning=!spinning;$('auto').classList.toggle('on',spinning);let last=performance.now();function loop(t){if(!spinning)return;yaw+=.00017*Math.min(t-last,70);last=t;draw();requestAnimationFrame(loop)}requestAnimationFrame(loop)}

@@ -125,7 +125,7 @@ function select(k){
  let a=w.pins[k],panel=$('detail');panel.replaceChildren();panel.hidden=false;$('menu').hidden=$('list').hidden=true
  btn(panel,'← Danh sách',back)
  if(['NPC','Zone'].includes(a.kind)){
-  let wrap=node(panel,'div','','photo'),pic=node(wrap,'img','');pic.src='art/'+wi+'-p'+k+'.webp';pic.alt='Khu vực '+title(a)
+  let wrap=node(panel,'div','','photo'),pic=node(wrap,'img','');pic.src='art/'+wi+'-p'+k+'.webp?v=2';pic.alt='Khu vực '+title(a)
  }
  node(panel,'small',a.kind+' · '+w.name);node(panel,'h2',title(a));node(panel,'code',a.id)
  if(['NPC','Zone'].includes(a.kind))node(panel,'p','Chấm vàng đánh dấu tâm vị trí. Ảnh cận đã cắt lớp phía trên.')
@@ -142,7 +142,7 @@ function back(){
  active=-1;$('detail').hidden=true;$('list').hidden=$('menu').hidden=false;changeView(vi)
 }
 function changeView(j){
- vi=j;img.src='art/'+wi+'-'+j+'.webp';img.alt=w.name+' · '+titles[j]
+ vi=j;img.src='art/'+wi+'-'+j+'.webp?v=2';img.alt=w.name+' · '+titles[j]
  $('caption').textContent=titles[j]+(active>=0?' · '+w.pins[active].id:vi===2?' · Bắc ở trên':' · Kéo để di chuyển')
  Array.from($('views').children).forEach((e,i)=>e.classList.toggle('active',j===i))
  reset();drawPins();updateHash()
@@ -156,7 +156,7 @@ function openWorld(i,start=0,tab=0,k=-1){
  $('views').replaceChildren()
  titles.forEach((t,n)=>{
   let b=btn($('views'),'',()=>changeView(n)),pic=node(b,'img','')
-  pic.src='art/'+wi+'-'+n+'.webp';pic.alt='';node(b,'span',t)
+  pic.src='art/'+wi+'-'+n+'.webp?v=2';pic.alt='';node(b,'span',t)
  })
  $('query').value='';$('detail').hidden=true;$('menu').hidden=$('list').hidden=false
  listing();$('list').scrollTop=0;$('views').scrollLeft=0
